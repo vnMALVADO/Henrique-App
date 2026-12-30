@@ -1,0 +1,118 @@
+FINANÇAS - PROJETO PARA GERAR O APK (ANDROID)
+
+ATENÇÃO: este projeto NÃO foi compilado por quem o criou (sem acesso ao Android SDK).
+Se algum passo der erro, copie a mensagem e peça ajuda.
+
+=====================================================================
+CAMINHO A - SEM INSTALAR NADA NO COMPUTADOR (GitHub compila para você)
+=====================================================================
+1. Crie uma conta gratuita em github.com.
+2. Crie um repositório NOVO e marque "Private" (privado). Nome sugerido: financas.
+3. Descompacte este ZIP. Na página do repositório: Add file > Upload files.
+   Arraste TODO o conteúdo da pasta (www, package.json, capacitor.config.json,
+   debug.keystore e a pasta .github). Clique em "Commit changes".
+   * Se o seu computador esconde a pasta .github (Mac), crie o arquivo pelo site:
+     Add file > Create new file, digite o nome  .github/workflows/build-apk.yml
+     e cole o conteúdo do arquivo build-apk.yml deste ZIP.
+4. Abra a aba "Actions" do repositório. O "Gerar APK" começa sozinho (leva uns 5 a 10
+   minutos). Se não começar, clique em "Gerar APK" > "Run workflow".
+5. Quando ficar com o ícone verde, clique na execução e, no fim da página, em
+   "Artifacts", baixe "financas-apk". Descompacte: dentro está o app-debug.apk.
+6. Envie o app-debug.apk para o celular e abra. Permita "instalar de fontes desconhecidas".
+
+PARA ATUALIZAR O APP DEPOIS
+- Troque o arquivo www/index.html no repositório (ícone de lápis > cole o novo conteúdo).
+  O GitHub gera um novo APK. Instale POR CIMA do antigo, sem desinstalar: os dados ficam.
+  (A chave debug.keystore fica fixa e o número da versão sobe a cada execução, por isso
+  o Android aceita a atualização.)
+
+=====================================================================
+CAMINHO B - COM ANDROID STUDIO NO COMPUTADOR
+=====================================================================
+1. Instale Node.js (LTS) e Android Studio.
+2. Abra um terminal nesta pasta e rode, um por vez:
+     npm install
+     npx cap add android
+     npx cap sync android
+     npx cap open android
+3. No Android Studio, espere o Gradle sync e vá em Build > Build Bundle(s)/APK(s) > Build APK(s).
+4. O arquivo fica em android/app/build/outputs/apk/debug/app-debug.apk.
+   (Para atualizar sem perder dados, assine sempre com a mesma chave e aumente o versionCode.)
+
+=====================================================================
+SEUS DADOS
+=====================================================================
+- Ficam guardados dentro do app, no aparelho, e continuam lá depois que você fecha o app.
+- Se você DESINSTALAR o app ou limpar os dados dele, tudo é apagado.
+- Faça o backup de vez em quando: Menu > Salvar backup na nuvem, e guarde o arquivo no Drive.
+- O repositório deve ser PRIVADO: o arquivo debug.keystore é uma chave de teste e não deve
+  ficar público.
+- Se o npm reclamar de versão, rode: npm install @capacitor/core@latest @capacitor/cli@latest
+  @capacitor/android@latest @capacitor/filesystem@latest @capacitor/share@latest
+
+=====================================================================
+VERSÃO 2: GOOGLE DRIVE (SINCRONIZAÇÃO POR E-MAIL) - SÓ NO APP ANDROID
+=====================================================================
+O app guarda uma cópia dos seus dados na pasta PRIVADA do aplicativo dentro do seu
+Google Drive (a "pasta de dados do aplicativo", que não aparece na lista normal de
+arquivos). Todo aparelho Android com este app e a MESMA conta Google passa a compartilhar
+os mesmos dados. No iPhone e no link do navegador este recurso não existe.
+
+ATUALIZAR O APP QUE JÁ ESTÁ NO SEU GITHUB
+- No repositório, envie de novo o conteúdo desta pasta (Add file > Upload files). Os arquivos
+  com o mesmo nome são substituídos. A chave debug.keystore tem de ser a mesma de antes
+  (está neste ZIP): assim o novo APK instala POR CIMA do antigo e os dados ficam.
+
+CRIAR AS CREDENCIAIS DO GOOGLE (uma vez só, uns 10 minutos, gratuito)
+(os nomes dos menus do Google podem mudar um pouco)
+1. Entre em console.cloud.google.com com a sua conta Google e crie um projeto (ex.: Financas).
+2. "APIs e serviços" > "Biblioteca": procure "Google Drive API" e clique em Ativar.
+3. "Tela de permissão OAuth" (ou "Google Auth Platform"):
+   - Tipo de usuário: Externo. Preencha o nome do app (Financas) e o seu e-mail.
+   - Em escopos / acesso a dados, adicione:  .../auth/drive.appdata
+   - Em Público, clique em "Publicar app" (status "Em produção").
+     Se deixar em "Teste", adicione o seu e-mail como usuário de teste e saiba que o login
+     expira a cada 7 dias.
+4. "Credenciais" > "Criar credenciais" > "ID do cliente OAuth":
+   tipo de aplicativo "TVs e dispositivos de entrada limitada". Crie e copie o ID do cliente
+   e a chave secreta.
+5. No app: Mais > Google Drive. Cole o ID e a chave, toque em "Entrar com Google", abra
+   google.com/device no navegador, digite o código que o app mostra e escolha a sua conta.
+6. Nos outros aparelhos Android, repita o passo 5 com as MESMAS credenciais.
+
+OBSERVAÇÕES
+- A chave secreta fica guardada só no aparelho. Não compartilhe prints dessa tela.
+- Se o aparelho novo já tiver lançamentos, faça antes Mais > Salvar backup na nuvem: na
+  primeira sincronização, os meses que já estão no Drive substituem os do aparelho.
+- Se dois aparelhos mexerem no MESMO mês ao mesmo tempo, vale a última alteração daquele mês.
+- Este recurso não foi testado em um aparelho real por quem criou o app. Se aparecer um erro,
+  copie a mensagem (Mais > Google Drive) e peça ajuda.
+
+=====================================================================
+VERSÃO 3: NOTIFICAÇÕES DE CONTAS, COFRINHO E OUTROS MÓDULOS
+=====================================================================
+ATUALIZAR O APP NO GITHUB (desta vez envie TUDO de novo)
+- Os arquivos mudaram: www/index.html, package.json e .github/workflows/build-apk.yml.
+  Use Add file > Upload files e envie todo o conteúdo desta pasta. A chave debug.keystore é a
+  mesma de antes, então o APK novo instala por cima do antigo e os dados ficam.
+
+NOTIFICAÇÕES (Mais > Contas e lembretes)
+- No primeiro uso o Android pede permissão para enviar notificações: toque em Permitir.
+- O app agenda os avisos dos próximos 12 meses e atualiza a agenda sempre que você abre o app,
+  cria, edita ou paga uma conta.
+- O horário pode atrasar alguns minutos em modo de economia de bateria. Em alguns celulares
+  (Xiaomi, Samsung, Motorola) é preciso liberar o app em Configurações > Bateria, sem restrição.
+- Depois que você marca uma conta como paga no mês, o aviso daquele mês deixa de tocar.
+
+=====================================================================
+VERSÃO 4: ORÇAMENTO, PREVISÃO, PROVENTOS, CÂMBIO E OURO, DIGITAL, ÍCONE
+=====================================================================
+ATUALIZAR NO GITHUB: envie TODO o conteúdo desta pasta de novo (inclui a pasta "resources",
+com o ícone do app e a tela de abertura, e o arquivo da compilação em .github).
+
+DIGITAL (biometria): a compilação tenta incluir o módulo de digital. Se ele não for
+compatível, a compilação refaz o app sem ele sozinha e o PIN continua funcionando. Para saber
+qual versão você recebeu: Mais > Segurança e privacidade > crie um PIN. Se o aparelho suportar,
+aparece a opção "Desbloquear com a digital".
+
+O APK novo instala por cima do antigo (mesma chave) e os dados ficam.

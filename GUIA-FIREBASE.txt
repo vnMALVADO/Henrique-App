@@ -1,0 +1,102 @@
+GUIA: NUVEM DA FAMÍLIA (FIREBASE) - ANDROID E IPHONE
+=====================================================
+O que você vai fazer, em ordem:
+  1) Criar um projeto Firebase (grátis) que guarda os dados da família.
+  2) Conectar o celular Android.
+  3) Colocar o app num endereço da internet, para o iPhone abrir.
+  4) Conectar o iPhone.
+
+Eu (o assistente) não consigo entrar na sua conta Google, então os passos 1 e 3 são
+feitos por você. Se travar, copie a mensagem de erro ou descreva o que aparece na tela.
+Os nomes dos menus do Google mudam de vez em quando.
+
+-----------------------------------------------------
+PARTE 1 - CRIAR O PROJETO FIREBASE (no computador, uns 15 minutos)
+-----------------------------------------------------
+1. Abra console.firebase.google.com, entre com a sua conta Google e clique em
+   "Criar um projeto". Nome: financas-familia. Pode desativar o Google Analytics.
+2. No menu da esquerda: Criação (Build) > Authentication > Vamos começar >
+   aba "Método de login" > "E-mail/senha" > ative e clique em Salvar.
+3. Criação (Build) > Firestore Database > Criar banco de dados.
+   Local: southamerica-east1 (São Paulo). Escolha "Iniciar no modo de produção" e Ativar.
+4. Na tela do Firestore, abra a aba "Regras". Apague tudo e cole o texto abaixo.
+   Troque os dois e-mails pelos e-mails que vocês vão usar (em letras minúsculas).
+   Clique em "Publicar".
+
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /casa/{doc} {
+         allow read, write: if request.auth != null
+           && request.auth.token.email in ['seu-email@gmail.com', 'email-dela@gmail.com'];
+       }
+     }
+   }
+
+5. Clique na engrenagem ao lado de "Visão geral do projeto" > Configurações do projeto >
+   aba Geral > role até "Seus aplicativos" > ícone Web (</>) > apelido "financas" >
+   Registrar app. Na tela com o código, copie DOIS valores:
+      apiKey      (começa com AIza...)
+      projectId   (ex.: financas-familia-12345)
+   Não precisa configurar hospedagem do Firebase. Clique em "Continuar no console".
+
+-----------------------------------------------------
+PARTE 2 - CONECTAR O ANDROID
+-----------------------------------------------------
+1. Atualize o app: no GitHub, substitua o arquivo www/index.html pelo do novo
+   financas-android.zip e espere o APK novo ser gerado (como das outras vezes).
+   Instale por cima do antigo.
+2. No app: Mais > Nuvem da família. Cole a chave de API e o ID do projeto > Continuar.
+3. Digite o seu e-mail (um dos dois liberados nas regras) e uma senha de 6 ou mais
+   caracteres > Criar conta.
+4. Se o app já tiver dados, ele pergunta o que fazer. Escolha "Juntar com os dados da
+   nuvem". Pronto: em Mais deve aparecer "Nuvem da família ligada".
+   IMPORTANTE: conecte primeiro o celular que tem os dados mais completos.
+
+-----------------------------------------------------
+PARTE 3 - COLOCAR O APP NA INTERNET PARA O IPHONE
+-----------------------------------------------------
+O iPhone não instala APK. Ele abre o app como um site, e depois você adiciona à tela
+inicial. O app é um arquivo só: web/index.html.
+
+Opção 1 - GitHub Pages (grátis)
+ a. No GitHub, crie um repositório NOVO e PÚBLICO chamado financas-web.
+    (Público porque o GitHub Pages grátis só publica repositórios públicos. Não há dados
+    pessoais nele: eles ficam no celular e no seu Firebase.)
+ b. Add file > Upload files > envie o index.html da pasta web > Commit changes.
+ c. Settings > Pages > Source: "Deploy from a branch" > Branch main, pasta /(root) > Save.
+ d. Em 1 ou 2 minutos aparece o endereço:  https://SEU-USUARIO.github.io/financas-web/
+
+Opção 2 - Netlify Drop (grátis)
+ Abra app.netlify.com/drop e arraste a pasta web para a página. Você recebe um endereço.
+
+-----------------------------------------------------
+PARTE 4 - CONECTAR O IPHONE
+-----------------------------------------------------
+1. No Safari do iPhone, abra o endereço. Toque em Compartilhar > "Adicionar à Tela de
+   Início". Use sempre o app pelo ícone (ele guarda dados separados dos do Safari).
+2. Mais > Nuvem da família. Cole a MESMA chave de API e o MESMO ID do projeto > Continuar.
+3. Use o e-mail da outra pessoa (o segundo e-mail liberado nas regras) > Criar conta.
+4. Se o iPhone estiver vazio, os lançamentos aparecem em alguns segundos.
+
+-----------------------------------------------------
+CUIDADOS
+-----------------------------------------------------
+- Só os e-mails listados nas regras conseguem ler e gravar. Depois que as duas contas
+  existirem, você pode desativar novos cadastros em Authentication > Configurações
+  (procure a opção de criação de contas).
+- O plano gratuito do Firebase tem limites diários que o uso de uma família não costuma
+  atingir.
+- O app confere a nuvem a cada 30 segundos enquanto está aberto, ao abrir e a cada
+  alteração. Com o app fechado ele não sincroniza.
+- Duas pessoas editando o MESMO lançamento ao mesmo tempo: vale a última edição.
+  Lançamentos novos dos dois lados são todos mantidos.
+- Cofrinhos, contas, metas, empréstimos, compras de cripto e grupos de parcelas são
+  trocados por inteiro: vale a última gravação. Combinem de não mexer nisso ao mesmo tempo.
+  Cada parcela de uma compra parcelada é um lançamento comum e é mesclada item a item.
+- Ficam só em cada aparelho: PIN, ocultar valores, notificações, histórico de
+  notificações e fotos dos desejos.
+- Notificações e Google Drive só existem no app Android.
+- Esqueceu a senha? Não há recuperação dentro do app. No console do Firebase:
+  Authentication > Usuários > menu do usuário > Redefinir senha.
+- O backup (Mais > Salvar backup) continua valendo como segurança extra.
